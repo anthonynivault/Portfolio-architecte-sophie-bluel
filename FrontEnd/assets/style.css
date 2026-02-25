@@ -62,7 +62,7 @@ header {
 	margin: 50px 0
 }
 section {
-	margin: 50px 0
+	margin: 139px 0px 50px 0px;
 }
 
 h1{
@@ -190,7 +190,6 @@ input[type="submit"]{
 	color: white;
 	background-color: #1D6154;
 	margin : 2em auto ;
-	width: 180px;
 	text-align: center;
 	border-radius: 60px ;
 }
@@ -248,18 +247,12 @@ footer {
 }
 
 /*Dynamique*/
-.selectionne{
-	color: #ffffff;
-	background-color: #1D6154;
-}
+.selectionne{	color: #ffffff;
+				background-color: #1D6154;}
 
-.chantier{
-	display:none
-}
+.chantier{display:none}
 
-.select{
-	display:block
-}
+.select{display:block}
 
 a{
     color: black;
@@ -336,12 +329,9 @@ body > .container {
 	padding: 20px 0;
 }
 
-.connecte .bandeau_noir{
-  	display: flex;
-}
+.connecte .bandeau_noir{display: flex;}
 
-.connecte .filtres_boutons { 
-	display: none; }
+.connecte .filtres_boutons {display: none; }
 
 .portfolio_titre{
   display: flex;
@@ -365,9 +355,7 @@ body > .container {
 	
   }
 
-.connecte .bouton_modifier {
- 	 display: flex;
-}
+.connecte .bouton_modifier {display: flex;}
 
 /*Modale*/
 .modale{
@@ -565,3 +553,9 @@ body > .container {
 	background-color: #1D6154;
 	border: 1px solid #1D6154;
 }
+
+#contact input[type="submit"]{ width: 179px; }
+#connexion input[type="submit"]{ width: 179px; }
+
+#modale1 .bouton_ajouter{ width: 237px; }
+#modale1 .bouton_valider{ width: 237px; }

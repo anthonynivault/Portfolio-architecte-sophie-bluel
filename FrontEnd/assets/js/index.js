@@ -2,8 +2,7 @@
 
     async function recupererTravauxAPI(){
         const response = await fetch ("http://localhost:5678/api/works")
-        return await response.json()  
-    }
+        return await response.json()}
 
     async function afficherTravauxGallerie(){
         const travaux = await recupererTravauxAPI()
@@ -22,20 +21,15 @@
                 </figure>
                 `
             
-            gallery.innerHTML +=fig
-        });
-    }
+            gallery.innerHTML +=fig})}
 
     afficherTravauxGallerie()
-
-
 
 //Récupération dynamique des catégories pour les boutons
 
     async function recupererCategoriesAPI(){
         const response = await fetch ("http://localhost:5678/api/categories")
-        return await response.json() 
-    }
+        return await response.json()}
 
     async function afficherCategories(){
         const categories = await recupererCategoriesAPI()
@@ -46,11 +40,9 @@
             let fig = `
                 <button class="bouton_filtre" data-cat="${element.id}" type="button">${filtre}</button>                    
             `
-            filtres_boutons.innerHTML +=fig
-        }); 
+            filtres_boutons.innerHTML +=fig}); 
 
-        selectionBoutonFiltre()
-    }
+        selectionBoutonFiltre()}
 
     afficherCategories()
 
@@ -60,6 +52,7 @@
         const filtres = document.querySelectorAll(".bouton_filtre")
         filtres.forEach(element => {
             element.addEventListener('click', event =>{
+                
                 //Selection du bouton
                 filtres.forEach( element => { element.classList.remove('selectionne')})
                 event.currentTarget.classList.add('selectionne')
@@ -70,47 +63,41 @@
 
                 chantiers.forEach(chantier => {
                     const visible = catId === "0" || chantier.classList.contains(`categorie_${catId}`)
-                    chantier.classList.toggle("select", visible)
-                })
+                    chantier.classList.toggle("select", visible)})
             })
         })
     }
 
-
 //Mode édition
+
     function verifierConnexion() {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token")
 
-    if (token) {
-    document.body.classList.add("connecte");
-    }
-}
+    if (token) {document.body.classList.add("connecte")}}
 
-verifierConnexion();
+    verifierConnexion();
 
     function gererBoutonLoginLogout() {
-    const token = localStorage.getItem("token");
-    const loginLink = document.querySelector('nav a[href="login.html"]');
+    const token = localStorage.getItem("token")
+    const loginLink = document.querySelector('nav a[href="login.html"]')
 
     if (token) {
-        loginLink.textContent = "logout";
+        loginLink.textContent = "logout"
 
-        loginLink.addEventListener("click", () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("userId");
-        window.location.reload();
-        });
-    }
-    }
+        loginLink.addEventListener("click", (e) => {
+        e.preventDefault()
+        localStorage.removeItem("token")
+        localStorage.removeItem("userId")
+        window.location.href = "login.html"})
+    }}
 
-gererBoutonLoginLogout();
+    gererBoutonLoginLogout()
 
 //Récupération dynamique de la galerie pour la modale et suppression
 
     async function recupererTravauxAPI_modale(){
         const response = await fetch ("http://localhost:5678/api/works")
-        return await response.json()  
-    }
+        return await response.json()}
 
     async function afficherTravauxGallerie_modale(){
         const travaux = await recupererTravauxAPI_modale()
@@ -130,7 +117,7 @@ gererBoutonLoginLogout();
                 `
             
             gallery.innerHTML +=fig
-        });
+        })
 
         activerSuppression()
     }
@@ -185,10 +172,10 @@ gererBoutonLoginLogout();
     let modale = null
 
     //Sélection des éléments principaux
-    const page1 = document.querySelector('#page-1_modale');
-    const page2 = document.querySelector('#page-2_modale');
-    const boutonAjouter = document.querySelector('.bouton_ajouter');
-    const boutonRetour = document.querySelector('.retour_modale');
+    const page1 = document.querySelector('#page-1_modale')
+    const page2 = document.querySelector('#page-2_modale')
+    const boutonAjouter = document.querySelector('.bouton_ajouter')
+    const boutonRetour = document.querySelector('.retour_modale')
 
     //Ouverture de la modale
     const ouvrirModale = function (e){
@@ -234,7 +221,7 @@ gererBoutonLoginLogout();
 
     //Bouton "modifier"
     document.querySelector('.bouton_modifier')
-    .addEventListener('click', ouvrirModale);
+    .addEventListener('click', ouvrirModale)
 
     //Fermeture avec ESC
     window.addEventListener('keydown', function (e) {
@@ -299,18 +286,15 @@ gererBoutonLoginLogout();
             if (!typesOk.includes(file.type)) {
                 alert("Format invalide. Choisis un jpg ou png.")
                 inputFile.value = ""
-                return
-            }
+                return}
 
             if (file.size > 4 * 1024 * 1024) {
                 alert("Fichier trop lourd. 4 Mo max.")
                 inputFile.value = ""
-                return
-            }
+                return}
 
             const anciennePreview = zoneImage.querySelector("img.preview_image")
             if (anciennePreview) anciennePreview.remove()
-
             if (symboleImg) symboleImg.style.display = "none"
             if (boutonFichier) boutonFichier.style.display = "none"
             if (texteInfo) texteInfo.style.display = "none"
@@ -321,107 +305,105 @@ gererBoutonLoginLogout();
             img.src = URL.createObjectURL(file)
 
             zoneImage.appendChild(img)
-        })
-    }
+        })}
     
+//Activation du bouton Valider + envoi formulaire
 
- //Activation du bouton Valider + envoi formulaire
+    const formModale = document.querySelector(".form_modale")
+    const inputTitre = document.querySelector("#titre")
+    const selectCategorie = document.querySelector("#categorie")
+    const boutonValider = document.querySelector(".bouton_valider")
 
-const formModale = document.querySelector(".form_modale")
-const inputTitre = document.querySelector("#titre")
-const selectCategorie = document.querySelector("#categorie")
-const boutonValider = document.querySelector(".bouton_valider")
-
-function formulaireOk() {
-    const imageOk = inputFile && inputFile.files.length > 0
-    const titreOk = inputTitre.value.trim() !== ""
-    const categorieOk = selectCategorie.value !== ""
-    return imageOk && titreOk && categorieOk
-}
-
-function messageErreur() {
-    const erreurs = []
-    if (!inputFile || inputFile.files.length === 0) erreurs.push("- Ajouter une image")
-    if (inputTitre.value.trim() === "") erreurs.push("- Renseigner un titre")
-    if (selectCategorie.value === "") erreurs.push("- Sélectionner une catégorie")
-    return erreurs.length ? "Formulaire incomplet :\n\n" + erreurs.join("\n") : ""
-}
-
-function verifierFormulaire() {
-    boutonValider.classList.toggle("active", formulaireOk())
-}
-
-inputFile.addEventListener("change", verifierFormulaire)
-inputTitre.addEventListener("input", verifierFormulaire)
-selectCategorie.addEventListener("change", verifierFormulaire)
-verifierFormulaire()
-
-async function envoyerNouveauTravailAPI() {
-    const token = localStorage.getItem("token")
-    if (!token) {
-        alert("Vous devez être connecté.")
-        return null
+    function formulaireOk() {
+        const imageOk = inputFile && inputFile.files.length > 0
+        const titreOk = inputTitre.value.trim() !== ""
+        const categorieOk = selectCategorie.value !== ""
+        return imageOk && titreOk && categorieOk
     }
 
-    const formData = new FormData()
-    formData.append("image", inputFile.files[0])
-    formData.append("title", inputTitre.value.trim())
-    formData.append("category", Number(selectCategorie.value))
-
-    const response = await fetch("http://localhost:5678/api/works", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData
-    })
-
-    if (!response.ok) {
-        if (response.status === 401) alert("Non autorisé (token invalide ou expiré).")
-        else if (response.status === 400) alert("Requête invalide : vérifie image/titre/catégorie.")
-        else alert("Erreur serveur lors de l'ajout.")
-        return null
+    function messageErreur() {
+        const erreurs = []
+        if (!inputFile || inputFile.files.length === 0) erreurs.push("- Ajouter une image")
+        if (inputTitre.value.trim() === "") erreurs.push("- Renseigner un titre")
+        if (selectCategorie.value === "") erreurs.push("- Sélectionner une catégorie")
+        return erreurs.length ? "Formulaire incomplet :\n\n" + erreurs.join("\n") : ""
     }
 
-    return await response.json()
-}
+    function verifierFormulaire() {
+        boutonValider.classList.toggle("active", formulaireOk())
+    }
 
-function resetFormAjout() {
-    inputFile.value = ""
-    inputTitre.value = ""
-    selectCategorie.value = ""
+    inputFile.addEventListener("change", verifierFormulaire)
+    inputTitre.addEventListener("input", verifierFormulaire)
+    selectCategorie.addEventListener("change", verifierFormulaire)
 
-    const anciennePreview = zoneImage.querySelector("img.preview_image")
-    if (anciennePreview) anciennePreview.remove()
+    verifierFormulaire()
 
-    if (symboleImg) symboleImg.style.display = ""
-    if (boutonFichier) boutonFichier.style.display = ""
-    if (texteInfo) texteInfo.style.display = ""
+    async function envoyerNouveauTravailAPI() {
+        const token = localStorage.getItem("token")
+        if (!token) {
+            alert("Vous devez être connecté.")
+            return null}
 
-    boutonValider.classList.remove("active")
-}
+        const formData = new FormData()
+        formData.append("image", inputFile.files[0])
+        formData.append("title", inputTitre.value.trim())
+        formData.append("category", Number(selectCategorie.value))
 
-async function rafraichirGaleries() {
-    await afficherTravauxGallerie()
-    await afficherTravauxGallerie_modale()
-}
+        const response = await fetch("http://localhost:5678/api/works", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: formData
+        })
 
-if (formModale) {
-    formModale.addEventListener("submit", async (e) => {
-        e.preventDefault()
-
-        if (!formulaireOk()) {
-            alert(messageErreur())
-            return
+        if (!response.ok) {
+            if (response.status === 401) alert("Non autorisé (token invalide ou expiré).")
+            else if (response.status === 400) alert("Requête invalide : vérifie image/titre/catégorie.")
+            else alert("Erreur serveur lors de l'ajout.")
+            return null
         }
 
-        const nouveauTravail = await envoyerNouveauTravailAPI()
-        if (!nouveauTravail) return
+        return await response.json()
+    }
 
-        await rafraichirGaleries()
+    function resetFormAjout() {
+        inputFile.value = ""
+        inputTitre.value = ""
+        selectCategorie.value = ""
 
-        resetFormAjout()
-        page2.style.display = "none"
-        page1.style.display = "block"
+        const anciennePreview = zoneImage.querySelector("img.preview_image")
+        if (anciennePreview) anciennePreview.remove()
 
-        alert("Projet ajouté !")
-    })
-}
+        if (symboleImg) symboleImg.style.display = ""
+        if (boutonFichier) boutonFichier.style.display = ""
+        if (texteInfo) texteInfo.style.display = ""
+
+        boutonValider.classList.remove("active")
+    }
+
+    async function rafraichirGaleries() {
+        await afficherTravauxGallerie()
+        await afficherTravauxGallerie_modale()
+    }
+
+    if (formModale) {
+        formModale.addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+            if (!formulaireOk()) {
+                alert(messageErreur())
+                return
+            }
+
+            const nouveauTravail = await envoyerNouveauTravailAPI()
+            if (!nouveauTravail) return
+
+            await rafraichirGaleries()
+
+            resetFormAjout()
+            page2.style.display = "none"
+            page1.style.display = "block"
+
+            alert("Projet ajouté !")
+        })
+    }
