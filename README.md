@@ -1,20 +1,76 @@
-# Portfolio-architecte-sophie-bluel
+# Sophie Bluel - Architecte d'intérieur
 
-Code du projet 6 d'intégrateur web.
+Projet réalisé dans le cadre de la formation Développeur Web d'OpenClassrooms.
+
+## Description
+
+Sophie Bluel est un site portfolio permettant de présenter les réalisations d'une architecte d'intérieur.
+
+L'objectif de ce projet était de développer une interface dynamique en JavaScript capable de communiquer avec une API afin de récupérer, filtrer et gérer les projets affichés dans la galerie.
+
+Une interface d'administration a également été mise en place afin de permettre à l'utilisateur authentifié d'ajouter ou supprimer des projets.
+
+## Compétences développées
+
+* Manipulation du DOM avec JavaScript
+* Communication avec une API REST
+* Utilisation de Fetch et des requêtes HTTP
+* Gestion de l'authentification utilisateur
+* Création de modales interactives
+* Gestion des événements utilisateurs
+* Validation de formulaires
+* Manipulation des données JSON
+
+## Technologies utilisées
+
+* HTML5
+* CSS3
+* JavaScript (ES6)
+* API REST
+
+## Fonctionnalités
+
+* Affichage dynamique des projets depuis l'API
+* Filtrage des projets par catégorie
+* Connexion administrateur
+* Affichage du mode édition après authentification
+* Ajout de nouveaux projets via une modale
+* Suppression de projets existants
+* Mise à jour instantanée de la galerie
 
 ## Architecture
 
-Ce repo git contient les 2 briques logicielles du projet 
-- Frontend
-- Backend
-
-## Pour le lancer le code
-### Backend
-Ouvrir le dossier Backend et lire le README.md
+Ce dépôt contient les deux parties du projet :
 
 ### Frontend
-Ouvrir le dossier Frontend et lancer liveserver de votre IDE
- 
+
+Interface utilisateur développée en HTML, CSS et JavaScript.
+
+### Backend
+
+API fournie dans le cadre du projet permettant la gestion des projets et de l'authentification.
+
+## Installation
+
+### 1. Cloner le dépôt
+
+```bash
+git clone <url-du-repo>
+```
+
+### 2. Lancer le Backend
+
+Ouvrir le dossier `Backend` et suivre les instructions du fichier `README.md`.
+
+### 3. Lancer le Frontend
+
+Ouvrir le dossier `Frontend` puis lancer un serveur local (Live Server par exemple).
+
 ## Astuce
- 
-Si vous désirez afficher le code du backend et du frontend, faites le dans 2 instances de VSCode différentes pour éviter tout problème
+
+Pour plus de confort, il est recommandé d'ouvrir le dossier Frontend et le dossier Backend dans deux fenêtres VS Code distinctes.
+
+## Auteur
+
+Anthony Nivault
+Projet réalisé dans le cadre de la formation Développeur Web d'OpenClassrooms.
