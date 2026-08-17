@@ -1,7 +1,7 @@
 //Récupération dynamique de la galerie
 
     async function recupererTravauxAPI(){
-        const response = await fetch ("http://localhost:5678/api/works")
+        const response = await fetch (`${API_URL}/api/works`)
         return await response.json()}
 
     async function afficherTravauxGallerie(){
@@ -28,7 +28,7 @@
 //Récupération dynamique des catégories pour les boutons
 
     async function recupererCategoriesAPI(){
-        const response = await fetch ("http://localhost:5678/api/categories")
+        const response = await fetch (`${API_URL}/api/categories`)
         return await response.json()}
 
     async function afficherCategories(){
@@ -96,7 +96,7 @@
 //Récupération dynamique de la galerie pour la modale et suppression
 
     async function recupererTravauxAPI_modale(){
-        const response = await fetch ("http://localhost:5678/api/works")
+        const response = await fetch (`${API_URL}/api/works`)
         return await response.json()}
 
     async function afficherTravauxGallerie_modale(){
@@ -127,7 +127,7 @@
     async function supprimerTravail(id) {
     const token = localStorage.getItem("token")
 
-    const response = await fetch(`http://localhost:5678/api/works/${id}`, {
+    const response = await fetch(`${API_URL}/api/works/${id}`, {
         method: "DELETE",
         headers: {Authorization: `Bearer ${token}`}
     })
@@ -248,7 +248,7 @@
 
     //Récupération des catégories via API
     async function recupererCategoriesAPI_select(){
-        const response = await fetch("http://localhost:5678/api/categories")
+        const response = await fetch(`${API_URL}/api/categories`)
         return await response.json()
     }
 
@@ -350,7 +350,7 @@
         formData.append("title", inputTitre.value.trim())
         formData.append("category", Number(selectCategorie.value))
 
-        const response = await fetch("http://localhost:5678/api/works", {
+        const response = await fetch(`${API_URL}/api/works`, {
             method: "POST",
             headers: { Authorization: `Bearer ${token}` },
             body: formData

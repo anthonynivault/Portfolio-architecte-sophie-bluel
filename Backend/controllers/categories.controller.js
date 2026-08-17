@@ -10,11 +10,3 @@ exports.findAll = async (req, res) =>  {
 	}
 
 }
-
-exports.create = async (req, res) => {
-
-	const category = await Categories.create({
-		name : req.body.name
-	})
-	return res.status(201).json(category)
-}

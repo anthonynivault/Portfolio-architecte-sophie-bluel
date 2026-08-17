@@ -16,10 +16,14 @@ app.use(helmet({
 app.use('/images', express.static(path.join(__dirname, 'images')))
 
 const db = require("./models");
+const seed = require('./seed');
 const userRoutes = require('./routes/user.routes');
 const categoriesRoutes = require('./routes/categories.routes');
 const worksRoutes = require('./routes/works.routes');
-db.sequelize.sync().then(()=> console.log('db is ready'));
+db.sequelize.sync()
+	.then(() => seed())
+	.then(() => console.log('db is ready'))
+	.catch(err => console.error('db setup failed', err));
 app.use('/api/users', userRoutes);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/works', worksRoutes);

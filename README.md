@@ -50,7 +50,7 @@ Interface utilisateur développée en HTML, CSS et JavaScript.
 
 API fournie dans le cadre du projet permettant la gestion des projets et de l'authentification.
 
-## Installation
+## Installation en local
 
 ### 1. Cloner le dépôt
 
@@ -64,11 +64,17 @@ Ouvrir le dossier `Backend` et suivre les instructions du fichier `README.md`.
 
 ### 3. Lancer le Frontend
 
-Ouvrir le dossier `Frontend` puis lancer un serveur local (Live Server par exemple).
+Ouvrir le dossier `FrontEnd` puis lancer un serveur local (Live Server par exemple).
 
 ## Astuce
 
 Pour plus de confort, il est recommandé d'ouvrir le dossier Frontend et le dossier Backend dans deux fenêtres VS Code distinctes.
+
+## Déploiement gratuit en ligne
+
+Pour présenter le projet en ligne (portfolio, entretien, etc.), voir la section
+[Déploiement](Backend/README.md#déploiement-gratuit-en-ligne) du README du Backend :
+Backend sur [Render](https://render.com) + Frontend sur [Netlify](https://netlify.com), tous deux gratuits.
 
 ## Auteur
 

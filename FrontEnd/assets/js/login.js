@@ -10,7 +10,7 @@
 
 //Envoi du login au serveur
     async function envoyerLogin (email, password){
-       const reponse = await fetch("http://localhost:5678/api/users/login", { 
+       const reponse = await fetch(`${API_URL}/api/users/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })})

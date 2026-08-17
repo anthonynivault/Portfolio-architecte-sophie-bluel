@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const db = require('./../models');
 const Works = db.works
 
@@ -27,7 +29,15 @@ exports.create = async (req, res) => {
 
 exports.delete = async (req, res) => {
 	try{
-		await Works.destroy({where:{id: req.params.id}})
+		const work = await Works.findByPk(req.params.id)
+		if(!work){
+			return res.status(404).json({error: new Error('Work not found')})
+		}
+		const filename = work.imageUrl.split('/images/')[1]
+		await work.destroy()
+		if(filename){
+			fs.unlink(path.join(__dirname, '..', 'images', filename), () => {})
+		}
 		return res.status(204).json({message: 'Work Deleted Successfully'})
 	}catch(e){
 		return res.status(500).json({error: new Error('Something went wrong')})
